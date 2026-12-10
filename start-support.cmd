@@ -2,7 +2,7 @@
 title Andrew Remote Support
 
 REM Change this whenever you make a meaningful launcher update.
-set "LAUNCHER_VERSION=2026-12-10b"
+set "LAUNCHER_VERSION=2026-12-10c"
 
 REM Always download the latest version of this file from:
 REM https://github.com/abyoga72/rustdesk-launcher/releases/latest/download/start-support.cmd
@@ -163,9 +163,20 @@ REM Download RustDesk using curl.exe
 REM
 REM Downloads to a .part file first, so an interrupted download
 REM never leaves a broken RustDesk file behind.
+REM
+REM If the latest version is already in the download folder, the
+REM download is skipped. (Only complete downloads are ever saved
+REM under the real name, so an existing file is a good copy.)
 REM ============================================================
 
 echo Version: %RUSTDESK_NAME%
+
+if exist "%RUSTDESK_EXE%" (
+    echo The latest version is already on this computer. Skipping download.
+    echo.
+    goto :rustdesk_ready
+)
+
 echo Downloading...
 
 curl.exe -L --fail --silent --show-error --ssl-revoke-best-effort --output "%RUSTDESK_EXE%.part" "%RUSTDESK_URL%"
@@ -198,6 +209,8 @@ if not exist "%RUSTDESK_EXE%" (
 
 echo Download complete.
 echo.
+
+:rustdesk_ready
 
 REM ============================================================
 REM Remove older RustDesk versions from the download folder
