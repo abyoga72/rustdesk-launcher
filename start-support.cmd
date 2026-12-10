@@ -2,7 +2,7 @@
 title Andrew Remote Support
 
 REM Change this whenever you make a meaningful launcher update.
-set "LAUNCHER_VERSION=2026-12-10c"
+set "LAUNCHER_VERSION=2026-Dec-10d"
 
 REM Always download the latest version of this file from:
 REM https://github.com/abyoga72/rustdesk-launcher/releases/latest/download/start-support.cmd
