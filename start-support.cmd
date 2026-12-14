@@ -2,7 +2,7 @@
 title Andrew Remote Support
 
 REM Change this whenever you make a meaningful launcher update.
-set "LAUNCHER_VERSION=2026-Dec-10d"
+set "LAUNCHER_VERSION=2026-Dec-14"
 
 REM Always download the latest version of this file from:
 REM https://github.com/abyoga72/rustdesk-launcher/releases/latest/download/start-support.cmd
@@ -28,10 +28,15 @@ echo.
 echo After we are done working together, RustDesk will stay saved in:
 echo   %LOCALAPPDATA%\AndrewRustDesk
 echo and there will be an "Andrew RustDesk" shortcut on your desktop.
+echo A file named "Uninstall Andrew RustDesk.txt" on your desktop
+echo explains how to remove RustDesk completely.
 echo.
 echo Andrew cannot access your computer without your help.
-echo RustDesk only runs when you start it. It does not run
-echo in the background.
+echo As currently set up, RustDesk only runs when you start it.
+echo It does not run in the background. However, if you choose
+echo to install RustDesk from inside the program, it would run
+echo all the time and could allow remote access whenever your
+echo computer is on. Please do not install it unless Andrew asks.
 echo.
 
 REM ============================================================
@@ -244,6 +249,22 @@ if errorlevel 1 (
 )
 
 REM ============================================================
+REM Write "Uninstall Andrew RustDesk.txt" to the desktop
+REM
+REM Explains how to remove RustDesk completely. Rewritten on
+REM every run so it always shows this computer's real folders.
+REM The desktop is looked up the same way as for the shortcut,
+REM so a desktop moved to OneDrive is handled too.
+REM ============================================================
+
+set "DESKTOP_DIR="
+for /f "usebackq delims=" %%D in (`powershell -NoProfile -Command "[Environment]::GetFolderPath('Desktop')"`) do set "DESKTOP_DIR=%%D"
+
+if defined DESKTOP_DIR (
+    call :write_uninstall_notes > "%DESKTOP_DIR%\Uninstall Andrew RustDesk.txt" 2>nul
+)
+
+REM ============================================================
 REM Start RustDesk
 REM ============================================================
 
@@ -267,3 +288,59 @@ echo   2. Your one-time password
 echo.
 
 pause
+
+goto :eof
+
+REM ============================================================
+REM Text of "Uninstall Andrew RustDesk.txt"
+REM
+REM Delayed expansion (!VAR!) keeps folder names containing
+REM characters such as & or ) from breaking the echo lines.
+REM Do not use exclamation marks in this text.
+REM ============================================================
+
+:write_uninstall_notes
+setlocal EnableDelayedExpansion
+set "PARENT_LOCAL=%LOCALAPPDATA%"
+set "PARENT_ROAMING=%APPDATA%"
+echo HOW TO REMOVE ANDREW REMOTE SUPPORT (RUSTDESK)
+echo ==============================================
+echo.
+echo RustDesk was not installed on this computer. It is a single
+echo program file that only runs when you start it. However, if
+echo RustDesk was later installed from inside the program, it would
+echo run all the time and could allow remote access whenever your
+echo computer is on. See the note at the end of this file.
+echo.
+echo To remove it completely, follow these steps.
+echo.
+echo To open a folder listed below: copy the folder name, paste it
+echo into the address bar at the top of File Explorer, and press Enter.
+echo.
+echo 1. Close the RustDesk window if it is open.
+echo.
+echo 2. Open this folder and delete the "AndrewRustDesk" folder
+echo    inside it (this is the RustDesk program):
+echo.
+echo      !PARENT_LOCAL!
+echo.
+echo 3. Open this folder and delete the "RustDesk" folder inside it
+echo    (these are the RustDesk settings and logs):
+echo.
+echo      !PARENT_ROAMING!
+echo.
+echo 4. Delete these from your desktop:
+echo      - the "Andrew RustDesk" shortcut
+echo      - this file, "Uninstall Andrew RustDesk.txt"
+echo.
+echo 5. Delete "start-support.cmd" from your Downloads folder, or
+echo    wherever you saved it.
+echo.
+echo 6. Empty the Recycle Bin.
+echo.
+echo If "RustDesk" also appears in your list of installed apps
+echo (Windows Settings, Apps), uninstall it there as well.
+echo.
+echo Questions? Andrew Bartelt  ^|  281-236-9522  ^|  andrew@ABcomputerSolutions.com
+endlocal
+goto :eof
